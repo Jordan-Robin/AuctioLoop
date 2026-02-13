@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      data-th-replace="~{layouts/layout :: layout(
+      title=~{:: title},
+      main=~{:: main},
+      ressources=~{:: .block-head}
+      )}">
+<head>
+    <title>Connexion - ENI-Enchères</title>
+    <th:block class="block-head">
+        <link rel="stylesheet" data-th-href="@{/css/login.css}">
+    </th:block>
+</head>
+
+<body>
+<main>
+    <section class="login-form">
+        <h1 data-th-text="#{view-login.h1}">Connexion</h1>
+        <div class="error-text" data-th-if="${param.error != null}" data-th-text="#{message.loginError}"></div>
+        
+        <form data-th-action="@{/login}" method="post">
+            <label for="username" data-th-text="#{view-login.form.username}">Identifiant :</label>
+            <input type="text" id="username" name="username" data-th-placeholder="#{view-login.form.username.placeholder}" required>
+            
+            <label for="password" data-th-text="#{view-login.form.password}">Mot de passe :</label>
+            <input type="password" id="password" name="password" data-th-placeholder="#{view-login.form.password.placeholder}" required>
+            
+            <button type="submit" data-th-text="#{view-login.form.button.submit}">Valider</button>
+            
+            <div class="extra-links">
+                <a href="#" data-th-text="#{view-login.link.forgotPassword}">Mot de passe oublié ?</a>
+                <a href="/create-profile" data-th-href="@{/create-profile}" data-th-text="#{view-login.link.createAccount}">Créer un compte</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+
+</html>
